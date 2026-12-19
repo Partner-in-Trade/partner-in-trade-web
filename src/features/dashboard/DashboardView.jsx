@@ -160,7 +160,7 @@ function TradeScore({ analytics, currency }) {
   ];
   const score = Math.round(scoreData.reduce((sum, item) => sum + item.value, 0) / scoreData.length);
   return (
-    <Panel title="Trade Score" subtitle="A snapshot of your trading performance">
+    <Panel title="Trade Score" subtitle="Estimated composite score from your trading metrics">
       <div className="grid grid-cols-1 items-center gap-2 p-3 sm:grid-cols-[1fr_150px]">
         <div className="h-[210px] min-w-0">
           <ResponsiveContainer width="100%" height="100%">
@@ -242,7 +242,7 @@ export function DashboardView({ onNavigate }) {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400"><TrendingUp className="h-3 w-3" /></span>
               Today&apos;s P&amp;L
             </div>
-            <p className={`mt-1 font-mono text-4xl font-extrabold tracking-tight sm:text-5xl ${Number(data?.totalNetPnl || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+            <p className={`mt-1 font-mono text-4xl font-extrabold tracking-tight sm:text-5xl ${todayPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
               {data ? money(todayPnl, currency) : loading ? '…' : '—'}
             </p>
           </div>
