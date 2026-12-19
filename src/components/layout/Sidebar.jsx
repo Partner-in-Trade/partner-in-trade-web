@@ -9,7 +9,7 @@ import { JournalSidebarPanel } from '@/features/journal/components/JournalSideba
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, capability: PRODUCT_CAPABILITIES.DASHBOARD },
   { id: 'analytics', label: 'Analytics', icon: BarChart3, capability: PRODUCT_CAPABILITIES.ANALYTICS },
-  { id: 'calendar', label: 'P&L Calendar', icon: CalendarIcon, capability: PRODUCT_CAPABILITIES.PNL_CALENDAR },
+  { id: 'calendar', label: 'Trading Calendar', icon: CalendarIcon },
   { id: 'journal', label: 'Journal', icon: BookOpen, expandable: true, capability: PRODUCT_CAPABILITIES.JOURNAL },
   { id: 'tradelog', label: 'Trade Log', icon: Table2, capability: PRODUCT_CAPABILITIES.TRADE_LOG },
   { id: 'strategies', label: 'Strategies', icon: Target, capability: PRODUCT_CAPABILITIES.STRATEGIES },
@@ -27,7 +27,7 @@ export function Sidebar({ activeTab, setActiveTab: setActiveTabProp }) {
   const currentTab = useSelector(selectActiveTab);
   const availableCapabilities = useSelector(selectAvailableCapabilities);
   const canLogTrade = availableCapabilities.includes(PRODUCT_CAPABILITIES.TRADE_LOG);
-  const visibleNavItems = NAV_ITEMS.filter((item) => availableCapabilities.includes(item.capability));
+  const visibleNavItems = NAV_ITEMS.filter((item) => !item.capability || availableCapabilities.includes(item.capability));
   const navigate = (tab) => setActiveTabProp ? setActiveTabProp(tab) : dispatch(setActiveTab(tab));
   const handleJournalClick = () => {
     const nextExpanded = currentTab === 'journal' ? !journalExpanded : true;
