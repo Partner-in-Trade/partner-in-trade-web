@@ -27,7 +27,7 @@ export function Sidebar({ activeTab, setActiveTab: setActiveTabProp }) {
   const currentTab = useSelector(selectActiveTab);
   const availableCapabilities = useSelector(selectAvailableCapabilities);
   const canLogTrade = availableCapabilities.includes(PRODUCT_CAPABILITIES.TRADE_LOG);
-  const visibleNavItems = NAV_ITEMS.filter((item) => availableCapabilities.includes(item.capability));
+  const visibleNavItems = NAV_ITEMS.filter((item) => !item.capability || availableCapabilities.includes(item.capability));
   const navigate = (tab) => setActiveTabProp ? setActiveTabProp(tab) : dispatch(setActiveTab(tab));
   const handleJournalClick = () => {
     const nextExpanded = currentTab === 'journal' ? !journalExpanded : true;
