@@ -2,12 +2,14 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Wait until the backend reports the requested plan as ACTIVE.
+ * Razorpay webhooks are asynchronous; allow up to 60 seconds for the backend
+ * to verify the payment and activate the subscription before leaving onboarding.
  * A checkout callback alone is never sufficient to grant paid access.
  */
 export async function waitForSubscriptionActivation({
   planCode,
   fetchSubscriptionMe,
-  maxAttempts = 10,
+  maxAttempts = 40,
   intervalMs = 1500,
   wait = delay,
 }) {
