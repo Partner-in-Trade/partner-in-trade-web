@@ -85,7 +85,7 @@ export function CalendarView() {
           </div>
         </div>
       </header>
-      <div className="grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_220px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div className="overflow-hidden rounded-2xl border border-pit-border bg-pit-card">
           <div className="grid grid-cols-7 border-b border-pit-border bg-pit-bg/60">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => <div key={day} className="py-3 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">{day}</div>)}</div>
           <div className="grid grid-cols-7 gap-px bg-pit-border">
