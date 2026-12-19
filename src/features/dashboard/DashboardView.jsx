@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-  ArrowDownRight, ArrowUpRight, Award, CalendarDays, Flame, PlusCircle,
+  Award, CalendarDays, Flame, PlusCircle,
   RefreshCw, Target, TrendingUp, Wallet, Zap,
 } from 'lucide-react';
 import {
@@ -26,6 +26,12 @@ const money = (value, currency = 'USD', digits = 2) =>
     minimumFractionDigits: digits, maximumFractionDigits: digits,
   })}`;
 const shortDate = (date) => new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const localDateKey = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 const marketLabel = (market) =>
   `${market.name} · ${currencySymbol(market.currency)}${Number(market.funds || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
@@ -214,7 +220,10 @@ export function DashboardView({ onNavigate }) {
   const performance = data?.tradePerformance || [];
   const bestDay = daily.length ? daily.reduce((best, day) => Number(day.netPnl) > Number(best.netPnl) ? day : best) : null;
   const biggestWin = performance.filter((trade) => Number(trade.netPnl) > 0).sort((a, b) => Number(b.netPnl) - Number(a.netPnl))[0];
-  const thisMonth = daily.filter((day) => String(day.date).slice(0, 7) === new Date().toISOString().slice(0, 7)).reduce((sum, day) => sum + Number(day.netPnl || 0), 0);
+  const today = localDateKey();
+  const todayPnl = performance.filter((trade) => trade.date === today).reduce((sum, trade) => sum + Number(trade.netPnl || 0), 0);
+  const thisMonth = daily.filter((day) => String(day.date).slice(0, 7) === today.slice(0, 7)).reduce((sum, day) => sum + Number(day.netPnl || 0), 0);
+  const currentBalance = Number(market.funds || 0) + Number(data?.totalNetPnl || 0);
   const streak = getStreak(daily);
   const avgWin = Number(data?.avgWin || 0);
   const avgLoss = Number(data?.avgLoss || 0);
@@ -234,7 +243,7 @@ export function DashboardView({ onNavigate }) {
               Today&apos;s P&amp;L
             </div>
             <p className={`mt-1 font-mono text-4xl font-extrabold tracking-tight sm:text-5xl ${Number(data?.totalNetPnl || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {data ? money(0, currency) : loading ? '…' : '—'}
+              {data ? money(todayPnl, currency) : loading ? '…' : '—'}
             </p>
           </div>
           <div className="flex flex-col gap-3 xl:items-end">
@@ -251,7 +260,7 @@ export function DashboardView({ onNavigate }) {
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="min-w-[88px] rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5">
                 <p className="flex items-center gap-1 text-[9px] uppercase tracking-wider text-slate-500"><Wallet className="h-3 w-3" /> Balance</p>
-                <p className="mt-1 font-mono text-sm font-bold text-white">{money(market.funds, currency, 0)}</p>
+                <p className="mt-1 font-mono text-sm font-bold text-white">{money(currentBalance, currency, 0)}</p>
               </div>
               <div className="min-w-[88px] rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5">
                 <p className="flex items-center gap-1 text-[9px] uppercase tracking-wider text-slate-500"><TrendingUp className="h-3 w-3" /> Total P&amp;L</p>
